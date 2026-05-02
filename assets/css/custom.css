@@ -1,0 +1,325 @@
+/* ============================================
+   Quiz Platform - Custom Styles
+   Modern online learning platform look
+   ============================================ */
+
+/* Base - use CSS variable for layout base path if needed */
+:root {
+  --primary: #0d6efd;
+  --primary-dark: #0a58ca;
+  --success: #198754;
+  --danger: #dc3545;
+  --dark: #1a1d29;
+  --light-bg: #f8f9fc;
+  --card-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.08);
+  --card-shadow-hover: 0 0.75rem 1.5rem rgba(0, 0, 0, 0.12);
+  --radius: 0.5rem;
+  --radius-lg: 0.75rem;
+  --font-sans: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--light-bg);
+  color: #333;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Main content area - push footer down */
+main {
+  flex: 1;
+  padding: 2rem 0 3rem;
+}
+
+/* Spacing utilities */
+.section-heading {
+  margin-bottom: 1.5rem;
+  font-weight: 600;
+  color: var(--dark);
+}
+
+/* Login / Register cards */
+.auth-card {
+  max-width: 420px;
+  margin: 0 auto;
+  border: none;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--card-shadow);
+  transition: box-shadow 0.2s ease;
+}
+
+.auth-card:hover {
+  box-shadow: var(--card-shadow-hover);
+}
+
+.auth-card .card-title {
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+}
+
+.auth-card .form-control {
+  border-radius: var(--radius);
+  padding: 0.6rem 0.9rem;
+}
+
+.auth-card .btn-primary {
+  padding: 0.6rem 1.5rem;
+  border-radius: var(--radius);
+  font-weight: 500;
+}
+
+/* Quiz cards - list page */
+.quiz-card {
+  border: none;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--card-shadow);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  height: 100%;
+  overflow: hidden;
+}
+
+.quiz-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--card-shadow-hover);
+}
+
+.quiz-card .card-body {
+  padding: 1.25rem 1.5rem;
+}
+
+.quiz-card .card-title {
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.quiz-card .card-text {
+  font-size: 0.9rem;
+  color: #6c757d;
+  margin-bottom: 0;
+}
+
+.quiz-card .btn {
+  border-radius: var(--radius);
+  font-weight: 500;
+}
+
+/* Quiz page - question cards */
+.question-card {
+  border: none;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--card-shadow);
+  margin-bottom: 1.5rem;
+  overflow: hidden;
+}
+
+.question-card .card-header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: #fff;
+  font-weight: 600;
+  padding: 0.9rem 1.25rem;
+  border: none;
+}
+
+.question-card .card-body {
+  padding: 1.25rem 1.5rem;
+}
+
+.answer-option {
+  border: 2px solid #e9ecef;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  background: #fff;
+  padding: 0;
+}
+
+.answer-option:hover {
+  border-color: var(--primary);
+  background: rgba(13, 110, 253, 0.05);
+}
+
+.answer-option:has(input:checked) {
+  border-color: var(--primary);
+  background: rgba(13, 110, 253, 0.08);
+}
+
+.answer-option:has(input:checked) .form-check-label {
+  font-weight: 500;
+}
+
+/* Submit quiz button */
+.quiz-submit-wrap {
+  margin-top: 2rem;
+  text-align: center;
+}
+
+.quiz-submit-wrap .btn {
+  padding: 0.75rem 2.5rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  border-radius: var(--radius);
+}
+
+/* Leaderboard */
+.leaderboard-table {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--card-shadow);
+}
+
+.leaderboard-table thead th {
+  font-weight: 600;
+  border: none;
+  padding: 1rem 1.25rem;
+}
+
+.leaderboard-table tbody tr {
+  transition: background 0.15s ease;
+}
+
+.leaderboard-table tbody tr:hover {
+  background: rgba(0, 0, 0, 0.02);
+}
+
+.rank-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.rank-1 { background: linear-gradient(135deg, #ffd700, #ffb347); color: #333; }
+.rank-2 { background: linear-gradient(135deg, #c0c0c0, #a8a8a8); color: #333; }
+.rank-3 { background: linear-gradient(135deg, #cd7f32, #b87333); color: #fff; }
+.rank-default { background: #e9ecef; color: #495057; }
+
+/* Result page */
+.result-alert {
+  border: none;
+  border-radius: var(--radius-lg);
+  padding: 1.5rem 2rem;
+}
+
+.score-progress {
+  height: 1.5rem;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+/* Admin dashboard */
+.admin-sidebar {
+  background: #fff;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--card-shadow);
+  padding: 1rem 0;
+}
+
+.admin-sidebar .nav-link {
+  border-radius: var(--radius);
+  margin: 0 0.5rem;
+  font-weight: 500;
+  color: #495057;
+  padding: 0.6rem 1rem;
+}
+
+.admin-sidebar .nav-link:hover {
+  background: rgba(13, 110, 253, 0.1);
+  color: var(--primary);
+}
+
+.admin-sidebar .nav-link.active {
+  background: var(--primary);
+  color: #fff;
+}
+
+.admin-table {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--card-shadow);
+}
+
+.admin-table .btn-sm {
+  border-radius: var(--radius);
+}
+
+/* Buttons - enhancements */
+.btn {
+  border-radius: var(--radius);
+  font-weight: 500;
+  transition: transform 0.1s ease, box-shadow 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+/* Navbar - subtle enhancement (Bootstrap handles most) */
+.navbar {
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.navbar-brand {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.nav-link {
+  font-weight: 500;
+  border-radius: var(--radius);
+  padding: 0.5rem 0.75rem !important;
+}
+
+.nav-link:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Footer */
+.app-footer {
+  margin-top: auto;
+  padding: 1.25rem;
+  font-size: 0.9rem;
+  color: #6c757d;
+}
+
+/* Timer on quiz page */
+#timer {
+  font-weight: 600;
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius);
+  display: inline-block;
+  margin-bottom: 1rem;
+}
+
+/* Responsive tweaks */
+@media (max-width: 768px) {
+  main {
+    padding: 1.25rem 0 2rem;
+  }
+
+  .quiz-card {
+    margin-bottom: 1rem;
+  }
+
+  .question-card .card-header {
+    font-size: 1rem;
+  }
+
+  .auth-card {
+    margin: 0 1rem;
+  }
+}
